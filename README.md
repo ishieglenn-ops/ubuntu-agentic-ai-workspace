@@ -60,7 +60,7 @@ flowchart LR
 ### 1. Clone the repository and prepare local environment variables
 
 ```bash
-git clone https://github.com/example-org/ubuntu-agentic-ai-workspace.git
+git clone https://github.com/ishieglenn-ops/ubuntu-agentic-ai-workspace.git
 cd ubuntu-agentic-ai-workspace
 cp .env.example .env
 chmod 600 .env
