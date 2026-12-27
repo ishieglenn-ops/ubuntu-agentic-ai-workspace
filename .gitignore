@@ -1,0 +1,51 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Keys & Certificates
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+
+# Packet Captures & RF Logs (Never Commit Raw Traffic)
+*.pcap
+*.pcapng
+*.cap
+*.kismet
+*.kismet-journal
+*.gpx
+*.kml
+
+# Local Logs & Audit Trails
+*.log
+logs/
+
+# Temporary & Cache Files
+.cache/
+tmp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# Python Environments & Caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

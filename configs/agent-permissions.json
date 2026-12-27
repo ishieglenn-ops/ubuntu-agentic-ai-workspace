@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.1.0",
+  "profile_name": "ubuntu-26-04-hybrid-agentic-security-workstation",
+  "security_mode": "least_privilege_hitl",
+  "description": "Sanitized permission policy defining workspace read/write boundaries, human-in-the-loop shell approvals, and ethical network/mobile inspection guardrails.",
+  "filesystem": {
+    "default_access": "deny",
+    "follow_symlinks_outside_workspace": false,
+    "allowed_read_paths": [
+      "/home/user/projects/ubuntu-agentic-ai-workspace",
+      "/home/user/projects/ubuntu-agentic-ai-workspace/docs",
+      "/home/user/projects/ubuntu-agentic-ai-workspace/configs",
+      "/home/user/projects/ubuntu-agentic-ai-workspace/sandbox",
+      "/home/user/captures"
+    ],
+    "allowed_write_paths": [
+      "/home/user/projects/ubuntu-agentic-ai-workspace/sandbox",
+      "/home/user/projects/ubuntu-agentic-ai-workspace/progress.md"
+    ],
+    "denied_paths": [
+      "/home/user/.ssh",
+      "/home/user/.gnupg",
+      "/home/user/.aws",
+      "/home/user/.config",
+      "/etc",
+      "/var",
+      "/root",
+      "/boot",
+      "**/.env",
+      "**/.env.*",
+      "**/*.key",
+      "**/*.pem",
+      "**/*.p12",
+      "**/id_rsa*",
+      "**/id_ed25519*"
+    ],
+    "exceptions": [
+      "**/.env.example"
+    ]
+  },
+  "shell_execution": {
+    "enabled": true,
+    "require_human_approval": true,
+    "default_policy": "prompt",
+    "working_directory": "/home/user/projects/ubuntu-agentic-ai-workspace/sandbox",
+    "max_execution_seconds": 120,
+    "auto_approved_readonly_commands": [
+      "git status",
+      "git diff",
+      "git log -n 10 --oneline",
+      "ls",
+      "rg",
+      "adb devices",
+      "python3 --version"
+    ],
+    "restricted_commands": [
+      "rm -rf /",
+      "rm -rf /*",
+      "rm -rf ~",
+      "rm -rf /home/user",
+      "mkfs*",
+      "dd if=*",
+      "fdisk*",
+      "parted*",
+      "chmod -R 777 *",
+      "chown -R *",
+      "sudo *",
+      "su *",
+      "doas *",
+      "curl * | sh",
+      "curl * | bash",
+      "wget * | sh",
+      "wget * | bash",
+      "git push --force*",
+      "git reset --hard*",
+      "shutdown*",
+      "reboot*",
+      "systemctl stop*",
+      "systemctl disable*"
+    ]
+  },
+  "ethical_network_and_mobile_guardrails": {
+    "require_explicit_capture_filter": true,
+    "allowed_capture_filter_templates": [
+      "host <TARGET_IP>",
+      "ether host <DEVICE_MAC>"
+    ],
+    "forbid_promiscuous_unfiltered_lan_capture": true,
+    "active_mitm_and_rf_testing": {
+      "allowed_environments_only": [
+        "mac80211_hwsim",
+        "kvm_isolated_virtual_network",
+        "user_owned_usb_test_device"
+      ],
+      "forbid_production_or_third_party_networks": true
+    },
+    "prevent_raw_pcap_commit_or_upload": true,
+    "redact_sensitive_headers_and_tokens": true
+  },
+  "network_and_privacy": {
+    "outbound_policy": "allowlist_only",
+    "allowed_api_hosts": [
+      "api.openai.com",
+      "api.anthropic.com",
+      "generativelanguage.googleapis.com"
+    ],
+    "redact_secrets_before_prompt": true,
+    "block_pii_and_home_paths": true,
+    "audit_logging": {
+      "enabled": true,
+      "log_path": "/home/user/projects/ubuntu-agentic-ai-workspace/logs/agent-audit.log",
+      "redact_arguments": true
+    }
+  }
+}

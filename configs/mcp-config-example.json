@@ -1,0 +1,37 @@
+{
+  "description": "Sanitized MCP server configuration wiring wireshark-mcp, mcadb, and filesystem-mcp from an isolated Python venv (/home/user/.local/share/ai-mcp-venv) to desktop AI clients (Antigravity, Claude Desktop, ChatGPT Desktop/Codex).",
+  "mcpServers": {
+    "wireshark": {
+      "command": "/home/user/.local/share/ai-mcp-venv/bin/wireshark-mcp",
+      "args": [],
+      "env": {
+        "TSHARK_PATH": "/usr/bin/tshark",
+        "CAPTURE_DIR": "/home/user/captures",
+        "DEFAULT_CAPTURE_FILTER": "host <TARGET_IP>",
+        "MAX_PACKETS_PER_READ": "500"
+      },
+      "disabled": false
+    },
+    "adb": {
+      "command": "/home/user/.local/share/ai-mcp-venv/bin/mcadb",
+      "args": [],
+      "env": {
+        "ADB_PATH": "/usr/bin/adb",
+        "SCREENSHOT_DIR": "/home/user/projects/ubuntu-agentic-ai-workspace/sandbox/screenshots"
+      },
+      "disabled": false
+    },
+    "filesystem": {
+      "command": "/home/user/.local/share/ai-mcp-venv/bin/filesystem-mcp",
+      "args": [
+        "/home/user/projects/ubuntu-agentic-ai-workspace",
+        "/home/user/captures"
+      ],
+      "env": {
+        "FS_READ_ONLY_PATHS": "/home/user/captures",
+        "FS_DENY_PATTERNS": "**/.env,**/*.key,**/*.pem,/home/user/.ssh/**"
+      },
+      "disabled": false
+    }
+  }
+}
